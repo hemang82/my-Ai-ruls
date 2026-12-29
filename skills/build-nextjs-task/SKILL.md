@@ -22,20 +22,26 @@ Follow `AGENTS.md` strictly throughout the task.
 2. **Clarify (Only If Needed)**
    If an API contract, auth behavior, or requirement is missing, ask **at most 2–3 short questions** and stop. Do not guess.
 
-3. **Share Short Plan**
-   State:
-   - What will change
-   - Exact files to create or edit (prefer `features/<module>/{components,hooks,services,types.ts,schema.ts}` + thin `app/` route)
+3. **Plan & Preview (Mandatory — No Code Edits Yet)**
+   Do **not** modify any project code file yet. Show:
+   - What will change and exact files to create or edit (prefer `features/<module>/{components,hooks,services,types.ts,schema.ts}` + thin `app/` route)
+   - Concise code/diff preview of the planned changes
+   - For UI, page, component, or Figma tasks: a **temporary visual HTML preview** (keep outside project source/git when possible)
    - How it will be verified (lightweight checks)
-   For small obvious fixes, proceed directly. For larger features/pages, wait for user `ok`.
 
-4. **Implement in Clean Slices**
-   Build in order and keep components focused (~200 lines max):
+   **Wait for explicit confirmation (`Yes` / `ok` / `apply`):**
+   - Tweaks requested → update **only** the preview and ask again.
+   - Declined (`No`) or not confirmed → leave all project code untouched and delete any temporary preview file.
+
+4. **Implement After Confirmation & Clean Up Preview**
+   Only after the user confirms (`Yes` / `ok` / `apply`), build in order and keep components focused (~200 lines max):
    1. `types.ts` & `schema.ts` (Zod schemas, `z.infer`, `{ success, message, data, meta }` API types)
    2. `services/` (use existing `lib/axios.ts`)
    3. `hooks/` / `store/` (state & data fetching; safe against SSR hydration issues)
    4. `components/` (Server Components by default; `'use client'` only when needed; Loading, Empty, and Error states; Zod inline validation; responsive + accessible)
    5. Thin `app/` page wiring (use `next/link` with `config/routes.ts` and `next/image` with `alt`)
+
+   **Immediately after applying the real code, delete any temporary preview file** so no leftover mockup/preview remains.
 
    Stop after **2–3 failed attempts** on the same error — summarize what was tried, likely root cause, and ask before retrying.
 

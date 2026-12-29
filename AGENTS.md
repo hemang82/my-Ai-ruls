@@ -31,11 +31,15 @@ Follow this order on every task:
 2. **Clarify (Only If Needed)**
    - If an important requirement or decision is missing, ask **at most 2–3 short questions** and stop.
    - Do not guess critical behavior, API contracts, or breaking changes.
-3. **Plan (Before Coding)**
+3. **Plan & Preview (Before Coding — Mandatory for Tasks)**
    - Share a short plan: what will change, which files will be created/edited, and how it will be verified.
-   - For small, obvious fixes, proceed directly. For larger features, pages, or new setups, wait for user confirmation (`ok`).
-4. **Implement (Small, Clean Steps)**
-   - Build in small logical slices (types/schema → service/API → hook/state → UI → page wiring).
+   - **In Task / Feature / Bug Mode, always show a preview first and wait for explicit confirmation (`Yes` / `ok` / `apply`) before changing any project code file:**
+     - Provide a concise code/diff preview of planned changes.
+     - For UI, page, component, or Figma tasks, provide a **temporary visual preview** (outside project source/git tree when possible) without touching real project files.
+   - If the user requests tweaks, update **only the preview** and ask again. If the user declines (`No`) or does not confirm, **do not modify any project code** and delete any temporary preview file.
+4. **Implement (After Confirmation — Small, Clean Steps)**
+   - Once the user confirms (`Yes` / `ok` / `apply`), build in small logical slices (types/schema → service/API → hook/state → UI → page wiring).
+   - **Delete any temporary preview file** right after applying the real code changes so no leftover preview files remain.
    - Touch only the files required for the task. Avoid unrelated refactors.
 5. **Verify (Before Saying Done)**
    - Run lightweight checks available in the project (typecheck, lint, and/or targeted tests).
