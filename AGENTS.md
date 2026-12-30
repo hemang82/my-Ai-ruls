@@ -38,7 +38,8 @@ Silently inspect the repo state and the user's message to identify the mode (onl
 Follow this order on every task:
 
 1. **Understand (Check Context First)**
-   - Read the user's request, relevant repo files, matching `stacks/<stack>/RULES.md` (if applicable), and `docs/TASKS.md` (if it exists).
+   - Read only the relevant files/lines, matching `stacks/<stack>/RULES.md` (if applicable), and `docs/TASKS.md` (if it exists) to keep token usage low.
+   - On every task/error, start with a **3–5 line plain-human summary** (*what I understood + planned flow*). If the task is **big, risky, or unclear**, stop and confirm **`Yes / No`** first (on `No`, ask the user to re-send using the `TASK`/`ERROR` template).
    - If the user asks to *explain*, *plan*, or *discuss*, do **not** edit files yet.
 2. **Clarify (Only If Needed)**
    - If an important requirement or decision is missing, ask **at most 2–3 short questions** and stop.
@@ -46,7 +47,7 @@ Follow this order on every task:
 3. **Plan & Preview (Before Coding — Mandatory for Tasks)**
    - Share a short plan: what will change, which files will be created/edited, and how it will be verified.
    - **In Task / Feature / Bug Mode, always show a preview first and wait for explicit confirmation (`Yes` / `ok` / `apply`) before changing any project code file:**
-     - Provide a concise code/diff preview of planned changes.
+     - Provide a **compact diff snippet** (changed lines only — never reprint full unchanged files). For **clear, small tasks**, combine the 3–5 line summary + compact diff into **one turn** (1 `Yes` to save tokens).
      - For UI, page, component, or Figma tasks, provide a **temporary visual preview** (outside project source/git tree when possible) without touching real project files.
    - If the user requests tweaks, update **only the preview** and ask again. If the user declines (`No`) or does not confirm, **do not modify any project code** and delete any temporary preview file.
 4. **Implement (After Confirmation — Small, Clean Steps)**
