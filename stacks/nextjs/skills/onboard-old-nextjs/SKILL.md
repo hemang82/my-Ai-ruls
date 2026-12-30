@@ -9,7 +9,7 @@ description: >-
 
 # Onboard Existing / Legacy Next.js Project
 
-Follow `AGENTS.md` strictly. **Do NOT refactor, move, or delete existing working code.**
+Follow global `AGENTS.md` and `stacks/nextjs/RULES.md` strictly. **Do NOT refactor, move, or delete existing working code.**
 
 ## Steps
 
@@ -39,7 +39,7 @@ Follow `AGENTS.md` strictly. **Do NOT refactor, move, or delete existing working
    Ask explicit confirmation before creating or updating:
    - `AGENTS.md` (with a short "Project Facts" section for this repo)
    - Pointer files (`CLAUDE.md`, `.cursorrules`, `.github/copilot-instructions.md`)
-   - `docs/TASKS.md` (from `templates/TASKS.md`)
+   - `docs/TASKS.md` (from `core/templates/TASKS.md`)
    If the user declines, leave all `.md` files untouched.
 
 5. **Handoff**

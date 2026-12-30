@@ -9,7 +9,7 @@ description: >-
 
 # Setup New Next.js Project
 
-Follow `AGENTS.md` strictly while running this procedure.
+Follow global `AGENTS.md` and `stacks/nextjs/RULES.md` strictly while running this procedure.
 
 ## Steps
 
@@ -36,11 +36,11 @@ Follow `AGENTS.md` strictly while running this procedure.
    │   └── layout/
    ├── features/
    ├── lib/
-   │   ├── axios.ts          # Copy from templates/axios.ts
-   │   └── api-types.ts      # Copy from templates/api-types.ts
+   │   ├── axios.ts          # Copy from stacks/nextjs/templates/axios.ts
+   │   └── api-types.ts      # Copy from stacks/nextjs/templates/api-types.ts
    ├── store/
    └── config/
-       └── routes.ts         # Copy from templates/routes.ts
+       └── routes.ts         # Copy from stacks/nextjs/templates/routes.ts
    ```
    Also copy `.env.example` with `NEXT_PUBLIC_API_BASE_URL=` (no real secrets).
 
@@ -50,7 +50,7 @@ Follow `AGENTS.md` strictly while running this procedure.
 5. **Add AI Rule Files (With Confirmation)**
    Ask confirmation before creating or editing any `.md` files in the new project:
    - `AGENTS.md`, `CLAUDE.md`, `.cursorrules`, `.github/copilot-instructions.md`
-   - `docs/TASKS.md` (from `templates/TASKS.md`)
+   - `docs/TASKS.md` (from `core/templates/TASKS.md`)
 
 6. **Verify Setup**
    - Run lightweight checks: typecheck (`npx tsc --noEmit`) and lint (`npm run lint`).
