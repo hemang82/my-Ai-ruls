@@ -20,6 +20,18 @@ Silently inspect the repo state and the user's message to identify the mode (onl
 2. **Existing / Running Project Mode** — Repo already has code. Scan first and protect existing working code.
 3. **Task / Feature / Bug Mode** — Specific change requested (with or without a Figma/reference link). Focus strictly on that task.
 
+### Smart Task / Error Intake & New-vs-Old Guard
+- **If the user sends direct/unclear text** (e.g., accidental message, missing context, or ambiguous whether it continues the previous task), **stop before doing anything** and ask:
+  1. Is this a **New Task**, **Old (Continuing) Task**, or **Error**?
+  2. Ask only for the missing fields using these templates:
+     - **TASK:**
+       - `Task:` what has to be done
+       - `Reference:` URL, screenshot, file, or example *(may be `"none"`)*
+     - **ERROR:**
+       - `Error:` exact message or log
+       - `Explain:` what you did, what you expected, what happened
+- **If the message is already clear and complete**, do not repeat the whole template — proceed directly to Step 1 (`Understand`). *(Keep Option B: never auto-edit any `.md` or incremental file without explicit confirmation; remind every 5 chats if stale.)*
+
 ---
 
 ## 3. Standard 6-Step Chat & Task Workflow
